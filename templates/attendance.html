@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Attendance{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+<div><h1 class="fw-bold">Attendance</h1><p class="text-secondary">Mark attendance for the selected date.</p></div>
+<form class="d-flex gap-2" method="get">
+<input class="form-control" type="date" name="date" value="{{ selected_date }}">
+<button class="btn btn-outline-primary">View</button>
+</form>
+</div>
+
+<div class="alert alert-info">
+<strong>Smart attendance demo:</strong> this version records attendance from the dashboard. A camera/biometric module can be added later with appropriate consent and privacy safeguards.
+</div>
+
+<div class="card shadow-sm border-0">
+<div class="card-body">
+{% if rows %}
+<div class="table-responsive">
+<table class="table align-middle">
+<thead><tr><th>Roll No.</th><th>Name</th><th>Class</th><th>Status</th><th>Time</th><th>Action</th></tr></thead>
+<tbody>
+{% for r in rows %}
+<tr>
+<td>{{ r.roll_no }}</td><td>{{ r.name }}</td><td>{{ r.class_name }}</td>
+<td>
+{% if r.status == 'Present' %}
+<span class="badge text-bg-success">Present</span>
+{% else %}
+<span class="badge text-bg-secondary">Absent</span>
+{% endif %}
+</td>
+<td>{{ r.attendance_time or '-' }}</td>
+<td>
+<form method="post" action="{{ url_for('mark_attendance', student_id=r.id) }}">
+<button class="btn btn-sm btn-primary">Mark Present</button>
+</form>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}
+<div class="empty-state">Add students first.</div>
+{% endif %}
+</div>
+</div>
+{% endblock %}
